@@ -1,0 +1,11 @@
+flowchart TD
+    USER[Serial terminal command] --> MENU[Menu state update]
+    MENU --> PAGE[Selected page renderer]
+    PAGE --> GFX[Adafruit GFX primitive or text API]
+    GFX --> DRIVER[Adafruit ILI9341 driver]
+    DRIVER --> CS[Assert CS]
+    CS --> CMD[DC low: command]
+    CMD --> DATA[DC high: parameters / RGB565 pixel data]
+    DATA --> BUS[SCK clocks MOSI bits]
+    BUS --> GRAM[ILI9341 display GRAM]
+    GRAM --> PANEL[TFT panel refresh]

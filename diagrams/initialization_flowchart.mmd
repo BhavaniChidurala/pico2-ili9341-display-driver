@@ -1,0 +1,10 @@
+flowchart TD
+    RESET([Reset]) --> SERIAL[Start Serial]
+    SERIAL --> PINS[Configure SPI0 pins: SCK 18, TX 19, RX 16]
+    PINS --> BEGIN[SPI.begin]
+    BEGIN --> DRIVER[Construct Adafruit_ILI9341]
+    DRIVER --> INIT[tft.begin]
+    INIT --> ROTATE[tft.setRotation]
+    ROTATE --> CLEAR[tft.fillScreen]
+    CLEAR --> STARTUP[Render startup screen]
+    STARTUP --> LOOP([Main loop])
